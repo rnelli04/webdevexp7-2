@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Feedback Form</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            margin: 50px;
+        }
+        .container {
+            width: 400px;
+            margin: 0 auto;
+            border: 1px solid gray;
+            padding: 20px;
+        }
+        h2 {
+            text-align: center;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        input[type="text"], textarea {
+            width: 95%;
+            padding: 5px;
+        }
+        .rating-area {
+            background-color: #eeeeee;
+            padding: 10px;
+        }
+        .error-msg {
+            color: red;
+            font-size: 12px;
+            display: none;
+        }
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h2>Give Your Feedback</h2>
+    <form onsubmit="return validate()">
+        
+        <div class="form-group">
+            Your Name: <br>
+            <input type="text" id="user">
+            <p id="err1" class="error-msg">Enter your name</p>
+        </div>
+
+        <div class="form-group rating-area">
+            <strong>Rating:</strong><br>
+            <input type="radio" name="star" value="5"> 5
+            <input type="radio" name="star" value="4"> 4
+            <input type="radio" name="star" value="3"> 3
+            <input type="radio" name="star" value="2"> 2
+            <input type="radio" name="star" value="1"> 1
+            <p id="err2" class="error-msg">Select a rating</p>
+        </div>
+
+        <div class="form-group">
+            Your Review: <br>
+            <textarea id="comm" rows="5"></textarea>
+            <p id="err3" class="error-msg">Write a review</p>
+        </div>
+
+        <button type="submit">SUBMIT REVIEW</button>
+    </form>
+</div>
+<script>
+    function validate() {
+        document.getElementById("err1").style.display = "none";
+        document.getElementById("err2").style.display = "none";
+        document.getElementById("err3").style.display = "none";
+
+        var status = true;
+
+        var a = document.getElementById("user").value;
+        if (a == "") {
+            document.getElementById("err1").style.display = "block";
+            status = false;
+        }
+
+        var b = document.getElementsByName("star");
+        var checked = false;
+        for (var i = 0; i < b.length; i++) {
+            if (b[i].checked) {
+                checked = true;
+            }
+        }
+        if (checked == false) {
+            document.getElementById("err2").style.display = "block";
+            status = false;
+        }
+
+        var c = document.getElementById("comm").value;
+        if (c == "") {
+            document.getElementById("err3").style.display = "block";
+            status = false;
+        }
+
+        if (status == true) {
+            alert("Feedback Submitted");
+            return true;
+        } else {
+            return false;
+        }
+    }
+</script>
+</body>
+</html>
